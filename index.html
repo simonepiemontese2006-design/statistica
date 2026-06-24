@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questionario</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f2f2f2;
+    margin:0;
+    padding:20px;
+}
+.container{
+    max-width:500px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    box-sizing:border-box;
+}
+button{
+    width:100%;
+    padding:12px;
+    background:#0088cc;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+button:hover{
+    background:#006699;
+}
+#msg{
+    margin-top:15px;
+    font-weight:bold;
+    text-align:center;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Questionario</h2>
+
+<input id="nome" placeholder="Nome">
+<input id="eta" placeholder="Età">
+<input id="colore" placeholder="Colore preferito">
+<input id="cibo" placeholder="Cibo preferito">
+
+<button onclick="invia()">Invia</button>
+
+<div id="msg"></div>
+
+</div>
+
+<script>
+
+function invia(){
+
+fetch("https://script.google.com/macros/s/AKfycbyefdt0MgRecx35fpsMrmstwjjSwoSEoETqPKux7AB6WfrQfBRqYqaQaojRWKXZ4PpY/exec",{
+
+method:"POST",
+
+body:JSON.stringify({
+
+nome:nome.value,
+eta:eta.value,
+colore:colore.value,
+cibo:cibo.value
+
+})
+
+})
+
+.then(r=>r.text())
+.then(()=>{
+
+msg.innerHTML="✅ Grazie per aver partecipato!";
+
+document.querySelector("button").disabled=true;
+
+})
+.catch(()=>{
+
+msg.innerHTML="❌ Errore durante l'invio.";
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
